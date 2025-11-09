@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Taryfikator BlauwRP </title>
+  <style>
+    body {
+      background-color: #121212;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    h2 {
+      border-bottom: 1px solid #444;
+      padding-bottom: 5px;
+    }
+    label {
+      display: block;
+      margin: 5px 0;
+    }
+    input[type="text"] {
+      background-color: #1e1e1e;
+      color: white;
+      border: 1px solid #555;
+      padding: 5px;
+      margin-bottom: 10px;
+      width: 300px;
+    }
+    button {
+      background-color: #333;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover {
+      background-color: #555;
+    }
+    .section {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Taryfikator SataRP</h1>
+<input type="text" id="filterInput" placeholder="Wyszukaj...">
+<button onclick="resetSelection()">Resetuj wybór</button>
+<button onclick="copyToClipboard()">Kopiuj wyrok</button>
+<button onclick="calculatePenalty()">Pokaż wyrok</button>
+
+<div id="result" style="margin-top: 20px; font-weight: bold;"></div>
+
+<script>
+function resetSelection() {
+  document.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked = false);
+  document.getElementById('result').innerHTML = '';
+}
+
+function copyToClipboard() {
+  const text = document.getElementById('result').innerText;
+  navigator.clipboard.writeText(text).then(() => alert('Wyrok skopiowany do schowka!'));
+}
+
+document.getElementById('filterInput').addEventListener('input', function() {
+  const val = this.value.toLowerCase();
+  document.querySelectorAll('.section label').forEach(label => {
+    const visible = label.textContent.toLowerCase().includes(val);
+    label.style.display = visible ? 'block' : 'none';
+  });
+});
+
+function calculatePenalty() {
+  const checkboxes = document.querySelectorAll('input[type=checkbox]:checked');
+  let totalFine = 0;
+  let totalJail = 0;
+  let totalPoints = 0;
+  let list = [];
+
+  checkboxes.forEach(cb => {
+    const fine = parseInt(cb.getAttribute('data-fine')) || 0;
+    const jail = parseInt(cb.getAttribute('data-jail')) || 0;
+    const points = parseInt(cb.getAttribute('data-points')) || 0;
+    totalFine += fine;
+    totalJail += jail;
+    totalPoints += points;
+    list.push(cb.value);
+  });
+
+  const summary = `Wyrok:\n\n${list.join('\n')}\n\nŁączna grzywna: ${totalFine} zł\nŁączne więzienie: ${totalJail} miesięcy\nŁączna liczba punktów karnych: ${totalPoints}`;
+  document.getElementById('result').innerText = summary;
+}
+</script>
+<div class="section">
+  <h2>1. Wykroczenia drogowe</h2>
+  <label><input type="checkbox" value="Przekroczenie prędkości (5–10 km/h) – 50 zł, 1 pkt, 0 mies."> Przekroczenie prędkości (5–10 km/h)</label>
+  <label><input type="checkbox" value="Przekroczenie prędkości (11–15 km/h) – 100 zł, 2 pkt, 0 mies."> Przekroczenie prędkości (11–15 km/h)</label>
+  <label><input type="checkbox" value="Przekroczenie prędkości (16–20 km/h) – 200 zł, 3 pkt, 0 mies."> Przekroczenie prędkości (16–20 km/h)</label>
+  <label><input type="checkbox" value="Przekroczenie prędkości (21–30 km/h) – 300-400 zł, 5-7 pkt, 0 mies."> Przekroczenie prędkości (21–30 km/h)</label>
+  <label><input type="checkbox" value="Przekroczenie prędkości (31–40 km/h) – 800 zł (1600 zł w recydywie), 9 pkt, 0 mies."> Przekroczenie prędkości (31–40 km/h)</label>
+  <label><input type="checkbox" value="Przekroczenie prędkości (41–50 km/h) – 1000 zł (2000 zł w recydywie), 11 pkt, 1 mies."> Przekroczenie prędkości (41–50 km/h)</label>
+  <label><input type="checkbox" value="Przekroczenie prędkości (51–60 km/h) – 1500 zł (3000 zł w recydywie), 13 pkt, 1 mies."> Przekroczenie prędkości (51–60 km/h)</label>
+  <label><input type="checkbox" value="Przekroczenie prędkości (61–70 km/h) – 2000 zł (4000 zł w recydywie), 14 pkt, 2 mies."> Przekroczenie prędkości (61–70 km/h)</label>
+  <label><input type="checkbox" value="Przekroczenie prędkości (71–80 km/h) – 2500 zł (5000 zł w recydywie), 15 pkt, 2 mies."> Przekroczenie prędkości (71–80 km/h)</label>
+  <label><input type="checkbox" value="Przekroczenie prędkości (81–90 km/h) – 2500 zł (5000 zł w recydywie), 15 pkt, 3 mies."> Przekroczenie prędkości (81–90 km/h)</label>
+  <label><input type="checkbox" value="Przekroczenie prędkości (91–100 km/h) – 2500 zł (5000 zł w recydywie), 15 pkt, 3 mies."> Przekroczenie prędkości (91–100 km/h)</label>
+  <label><input type="checkbox" value="Przekroczenie prędkości (101–110 km/h) – 2500 zł (5000 zł w recydywie), 15 pkt, 4 mies."> Przekroczenie prędkości (101–110 km/h)</label>
+  <label><input type="checkbox" value="Przekroczenie prędkości (111–120 km/h) – 2500 zł (5000 zł w recydywie), 15 pkt, 5 mies."> Przekroczenie prędkości (111–120 km/h)</label>
+  <label><input type="checkbox" value="Przejazd na czerwonym świetle – 500 zł, 0 miesięcy, 6 pkt"> Przejazd na czerwonym świetle</label>
+  <label><input type="checkbox" value="Niezatrzymanie się przed znakiem STOP – 300 zł, 0 miesięcy, 6 pkt"> Niezatrzymanie się przed znakiem STOP</label>
+  <label><input type="checkbox" value="Nieprawidłowe parkowanie – 250 zł, 0 miesięcy, 1-5 pkt"> Nieprawidłowe parkowanie</label>
+  <label><input type="checkbox" value="Brak pasów bezpieczeństwa – 150 zł, 0 miesięcy, 2 pkt"> Brak pasów bezpieczeństwa</label>
+  <label><input type="checkbox" value="Rozmowa przez telefon podczas jazdy – 200 zł, 0 miesięcy, 5 pkt"> Rozmowa przez telefon podczas jazdy</label>
+  <label><input type="checkbox" value="Jazda bez świateł – 100 zł, 0 miesięcy, 3 pkt"> Jazda bez świateł</label>
+  <label><input type="checkbox" value="Brak ważnego przeglądu technicznego – 300 zł, 0 miesięcy, 0 pkt"> Brak ważnego przeglądu technicznego</label>
+  <label><input type="checkbox" value="Brak OC – 500 zł, 0 miesięcy, 0 pkt"> Brak OC</label>
+  <label><input type="checkbox" value="Zatrzymanie na zakazie – 150 zł, 0 miesięcy, 2 pkt"> Zatrzymanie na zakazie</label>
+  <label><input type="checkbox" value="Wyprzedzanie na przejściu – 400 zł, 0 miesięcy, 6 pkt"> Wyprzedzanie na przejściu</label>
+  <label><input type="checkbox" value="Nieustąpienie pierwszeństwa – 350 zł, 0 miesięcy, 6 pkt"> Nieustąpienie pierwszeństwa</label>
+  <label><input type="checkbox" value="Brak kasku na motocyklu – 250 zł, 0 miesięcy, 5 pkt"> Brak kasku na motocyklu</label>
+  <label><input type="checkbox" value="Nieprawidłowe cofanie – 300 zł, 0 miesięcy, 2 pkt"> Nieprawidłowe cofanie</label>
+  <label><input type="checkbox" value="Nadmierny hałas pojazdu – 150 zł, 0 miesięcy, 0 pkt"> Nadmierny hałas pojazdu</label>
+  <label><input type="checkbox" value="Jazda pod prąd – 400 zł, 0 miesięcy, 6 pkt"> Jazda pod prąd</label>
+  <label><input type="checkbox" value="Przewożenie dziecka bez fotelika – 300 zł, 0 miesięcy, 6 pkt"> Przewożenie dziecka bez fotelika</label>
+  <label><input type="checkbox" value="Zawracanie na autostradzie – 1000 zł, 1 miesiąc, 6 pkt"> Zawracanie na autostradzie</label>
+  <label><input type="checkbox" value="Niezatrzymanie się do kontroli – 1500 zł, 2 miesiące, 10 pkt"> Niezatrzymanie się do kontroli</label>
+  <label><input type="checkbox" value="Jazda bez prawa jazdy – 1000 zł, 1 miesiąc, 0 pkt"> Jazda bez prawa jazdy</label>
+  <label><input type="checkbox" value="Brak dokumentów pojazdu – 200 zł, 0 miesięcy, 0 pkt"> Brak dokumentów pojazdu</label>
+  <label><input type="checkbox" value="Nieczytelna tablica rejestracyjna – 100 zł, 0 miesięcy, 0 pkt"> Nieczytelna tablica rejestracyjna</label>
+  <label><input type="checkbox" value="Nieodśnieżony pojazd zimą – 150 zł, 0 miesięcy, 0 pkt"> Nieodśnieżony pojazd zimą</label>
+  <label><input type="checkbox" value="Wjazd na torowisko przy zaporach – 600 zł, 1 miesiąc, 6 pkt"> Wjazd na torowisko przy zaporach</label>
+  <label><input type="checkbox" value="Zanieczyszczanie drogi – 200 zł, 0 miesięcy, 0 pkt"> Zanieczyszczanie drogi</label>
+  <label><input type="checkbox" value="Nieprawidłowe oświetlenie pojazdu – 200 zł, 0 miesięcy, 3 pkt"> Nieprawidłowe oświetlenie pojazdu</label>
+  <label><input type="checkbox" value="Jazda bez butów ochronnych (motocykl) – 150 zł, 0 miesięcy, 0 pkt"> Jazda bez butów ochronnych (motocykl)</label>
+  <label><input type="checkbox" value="Wyprzedzanie na podwójnej ciągłej – 800 zł, 1 miesiąc, 6 pkt"> Wyprzedzanie na podwójnej ciągłej</label>
+  <label><input type="checkbox" value="Nieuzasadnione użycie klaksonu – 100 zł, 0 miesięcy, 0 pkt"> Nieuzasadnione użycie klaksonu</label>
+  <label><input type="checkbox" value="Brak tablic rejestracyjnych – 500 zł, 2 miesięcy, 0 pkt"> Brak tablic rejestracyjnych</label>
+</div>
+<div class="section">
+  <h2>2. Przestępstwa lekkie</h2>
+  <label><input type="checkbox" value="Kradzież drobnych przedmiotów – 200 zł, 0 mies."> Kradzież drobnych przedmiotów</label>
+  <label><input type="checkbox" value="Wandalizm – 250 zł, 0 mies."> Wandalizm</label>
+  <label><input type="checkbox" value="Zakłócanie porządku publicznego – 200 zł, 0 mies."> Zakłócanie porządku publicznego</label>
+  <label><input type="checkbox" value="Naruszenie nietykalności osobistej – 300 zł, 0 mies."> Naruszenie nietykalności osobistej</label>
+  <label><input type="checkbox" value="Posiadanie niewielkiej ilości narkotyków – 400 zł, 0 mies."> Posiadanie niewielkiej ilości narkotyków</label>
+  <label><input type="checkbox" value="Oszustwo niewielkiej wartości – 350 zł, 0 mies."> Oszustwo niewielkiej wartości</label>
+  <label><input type="checkbox" value="Nielegalne graffiti – 250 zł, 0 mies."> Nielegalne graffiti</label>
+  <label><input type="checkbox" value="Nielegalne używanie drona – 300 zł, 0 mies."> Nielegalne używanie drona</label>
+  <label><input type="checkbox" value="Nielegalne parkowanie na terenie prywatnym – 150 zł, 0 mies."> Nielegalne parkowanie na terenie prywatnym</label>
+  <label><input type="checkbox" value="Nielegalne wejście na teren prywatny – 200 zł, 0 mies."> Nielegalne wejście na teren prywatny</label>
+  <label><input type="checkbox" value="Nielegalne odpalenie fajerwerków – 150 zł, 0 mies."> Nielegalne odpalenie fajerwerków</label>
+  <label><input type="checkbox" value="Zaśmiecanie przestrzeni publicznej – 100 zł, 0 mies."> Zaśmiecanie przestrzeni publicznej</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z pojazdu – 200 zł, 0 mies."> Nielegalne korzystanie z pojazdu</label>
+  <label><input type="checkbox" value="Nielegalne nagrywanie osób w miejscach publicznych – 250 zł, 0 mies."> Nielegalne nagrywanie osób w miejscach publicznych</label>
+  <label><input type="checkbox" value="Nielegalne wejście do budynku użyteczności publicznej – 200 zł, 0 mies."> Nielegalne wejście do budynku użyteczności publicznej</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z czyjegoś sprzętu – 200 zł, 0 mies."> Nielegalne korzystanie z czyjegoś sprzętu</label>
+  <label><input type="checkbox" value="Nielegalne gromadzenie się w miejscu publicznym – 150 zł, 0 mies."> Nielegalne gromadzenie się w miejscu publicznym</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z telefonu innych osób – 100 zł, 0 mies."> Nielegalne korzystanie z telefonu innych osób</label>
+  <label><input type="checkbox" value="Nielegalne używanie sygnałów dźwiękowych – 150 zł, 0 mies."> Nielegalne używanie sygnałów dźwiękowych</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z toalety publicznej – 50 zł, 0 mies."> Nielegalne korzystanie z toalety publicznej</label>
+  <label><input type="checkbox" value="Nielegalne przejście przez torowisko – 200 zł, 0 mies."> Nielegalne przejście przez torowisko</label>
+  <label><input type="checkbox" value="Nielegalne wejście do sklepu po godzinach – 150 zł, 0 mies."> Nielegalne wejście do sklepu po godzinach</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z usług publicznych – 150 zł, 0 mies."> Nielegalne korzystanie z usług publicznych</label>
+  <label><input type="checkbox" value="Nielegalne poruszanie się po dachu budynku – 250 zł, 0 mies."> Nielegalne poruszanie się po dachu budynku</label>
+  <label><input type="checkbox" value="Nielegalne użycie ogrodzenia – 100 zł, 0 mies."> Nielegalne użycie ogrodzenia</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z windy – 50 zł, 0 mies."> Nielegalne korzystanie z windy</label>
+  <label><input type="checkbox" value="Nielegalne użycie sprzętu sportowego – 100 zł, 0 mies."> Nielegalne użycie sprzętu sportowego</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z roweru innych osób – 50 zł, 0 mies."> Nielegalne korzystanie z roweru innych osób</label>
+  <label><input type="checkbox" value="Nielegalne wejście na plac budowy – 250 zł, 0 mies."> Nielegalne wejście na plac budowy</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z komunikacji miejskiej bez biletu – 100 zł, 0 mies."> Nielegalne korzystanie z komunikacji miejskiej bez biletu</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z infrastruktury miejskiej – 150 zł, 0 mies."> Nielegalne korzystanie z infrastruktury miejskiej</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z usług płatnych online – 200 zł, 0 mies."> Nielegalne korzystanie z usług płatnych online</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z bibliotek i zasobów publicznych – 100 zł, 0 mies."> Nielegalne korzystanie z bibliotek i zasobów publicznych</label>
+  <label><input type="checkbox" value="Nielegalne poruszanie się po terenach zielonych – 150 zł, 0 mies."> Nielegalne poruszanie się po terenach zielonych</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z parków i terenów rekreacyjnych – 100 zł, 0 mies."> Nielegalne korzystanie z parków i terenów rekreacyjnych</label>
+  <label><input type="checkbox" value="Nielegalne palenie w miejscach publicznych – 150 zł, 0 mies."> Nielegalne palenie w miejscach publicznych</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z obiektów sportowych – 200 zł, 0 mies."> Nielegalne korzystanie z obiektów sportowych</label>
+</div>
+<div class="section">
+  <h2>3. Przestępstwa średnie</h2>
+  <label><input type="checkbox" value="Kradzież sklepu – 800 zł, 2 mies."> Kradzież sklepu</label>
+  <label><input type="checkbox" value="Włamanie do magazynu – 1000 zł, 3 mies."> Włamanie do magazynu</label>
+  <label><input type="checkbox" value="Pobicie ze skutkiem lekkim – 700 zł, 1 mies."> Pobicie ze skutkiem lekkim</label>
+  <label><input type="checkbox" value="Nielegalne posiadanie broni – 1200 zł, 2 mies."> Nielegalne posiadanie broni</label>
+  <label><input type="checkbox" value="Oszustwo średniej wartości – 900 zł, 2 mies."> Oszustwo średniej wartości</label>
+  <label><input type="checkbox" value="Fałszowanie dokumentów – 1500 zł, 3 mies."> Fałszowanie dokumentów</label>
+  <label><input type="checkbox" value="Wandalizm o dużej wartości – 1000 zł, 2 mies."> Wandalizm o dużej wartości</label>
+  <label><input type="checkbox" value="Przemyt niewielkich ilości towaru – 1200 zł, 2 mies."> Przemyt niewielkich ilości towaru</label>
+  <label><input type="checkbox" value="Napad na sklep – 1300 zł, 3 mies."> Napad na sklep</label>
+  <label><input type="checkbox" value="Uprowadzenie osoby na krótki czas – 1500 zł, 3 mies."> Uprowadzenie osoby na krótki czas</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do pojazdu – 900 zł, 2 mies."> Nielegalne włamanie do pojazdu</label>
+  <label><input type="checkbox" value="Nielegalna sprzedaż alkoholu – 800 zł, 1 mies."> Nielegalna sprzedaż alkoholu</label>
+  <label><input type="checkbox" value="Nielegalne zakłócenie sieci energetycznej – 1100 zł, 2 mies."> Nielegalne zakłócenie sieci energetycznej</label>
+  <label><input type="checkbox" value="Nielegalna wycinka drzew – 1000 zł, 2 mies."> Nielegalna wycinka drzew</label>
+  <label><input type="checkbox" value="Nielegalne użycie pojazdu służbowego – 900 zł, 1 mies."> Nielegalne użycie pojazdu służbowego</label>
+  <label><input type="checkbox" value="Nielegalne użycie materiałów niebezpiecznych – 1500 zł, 3 mies."> Nielegalne użycie materiałów niebezpiecznych</label>
+  <label><input type="checkbox" value="Nielegalne obchodzenie zakazu – 800 zł, 1 mies."> Nielegalne obchodzenie zakazu</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do budynku publicznego – 1200 zł, 2 mies."> Nielegalne włamanie do budynku publicznego</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z cudzych danych – 1000 zł, 2 mies."> Nielegalne korzystanie z cudzych danych</label>
+  <label><input type="checkbox" value="Nielegalne przerobienie pojazdu – 900 zł, 2 mies."> Nielegalne przerobienie pojazdu</label>
+  <label><input type="checkbox" value="Nielegalne użycie sygnałów alarmowych – 800 zł, 1 mies."> Nielegalne użycie sygnałów alarmowych</label>
+  <label><input type="checkbox" value="Nielegalne użycie systemu monitoringu – 1000 zł, 2 mies."> Nielegalne użycie systemu monitoringu</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z pojazdów uprzywilejowanych – 1200 zł, 2 mies."> Nielegalne korzystanie z pojazdów uprzywilejowanych</label>
+  <label><input type="checkbox" value="Nielegalne wprowadzanie danych do systemów – 1100 zł, 2 mies."> Nielegalne wprowadzanie danych do systemów</label>
+  <label><input type="checkbox" value="Nielegalne użycie materiałów wybuchowych – 1500 zł, 3 mies."> Nielegalne użycie materiałów wybuchowych</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z dróg służbowych – 800 zł, 1 mies."> Nielegalne korzystanie z dróg służbowych</label>
+  <label><input type="checkbox" value="Nielegalne wprowadzanie pojazdów do strefy zakazanej – 900 zł, 2 mies."> Nielegalne wprowadzanie pojazdów do strefy zakazanej</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z systemów alarmowych – 1000 zł, 2 mies."> Nielegalne korzystanie z systemów alarmowych</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z komunikacji prywatnej – 800 zł, 1 mies."> Nielegalne korzystanie z komunikacji prywatnej</label>
+  <label><input type="checkbox" value="Nielegalne użycie pojazdu do ucieczki – 1300 zł, 3 mies."> Nielegalne użycie pojazdu do ucieczki</label>
+  <label><input type="checkbox" value="Nielegalne obchodzenie przepisów ruchu drogowego – 900 zł, 2 mies."> Nielegalne obchodzenie przepisów ruchu drogowego</label>
+  <label><input type="checkbox" value="Nielegalne zakłócenie funkcjonowania pojazdów – 1000 zł, 2 mies."> Nielegalne zakłócenie funkcjonowania pojazdów</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do sejfu – 1500 zł, 3 mies."> Nielegalne włamanie do sejfu</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z kont bankowych – 1200 zł, 2 mies."> Nielegalne korzystanie z kont bankowych</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do kiosku – 900 zł, 2 mies."> Nielegalne włamanie do kiosku</label>
+  <label><input type="checkbox" value="Nielegalne użycie sprzętu komputerowego – 1000 zł, 2 mies."> Nielegalne użycie sprzętu komputerowego</label>
+  <label><input type="checkbox" value="Nielegalne wprowadzanie niebezpiecznych substancji – 1500 zł, 3 mies."> Nielegalne wprowadzanie niebezpiecznych substancji</label>
+  <label><input type="checkbox" value="Nielegalne korzystanie z systemu miejskiego – 900 zł, 2 mies."> Nielegalne korzystanie z systemu miejskiego</label>
+  <label><input type="checkbox" value="Nielegalne użycie sygnałów drogowych – 800 zł, 1 mies."> Nielegalne użycie sygnałów drogowych</label>
+</div>
+<div class="section">
+  <h2>4. Przestępstwa ciężkie</h2>
+  <label><input type="checkbox" value="Napad na bank – 5000 zł, 12 mies."> Napad na bank</label>
+  <label><input type="checkbox" value="Napad na jubilera – 4000 zł, 10 mies."> Napad na jubilera</label>
+  <label><input type="checkbox" value="Napad na kasetkę – 3000 zł, 8 mies."> Napad na kasetkę</label>
+  <label><input type="checkbox" value="Pobicie ze skutkiem ciężkim – 3500 zł, 8 mies."> Pobicie ze skutkiem ciężkim</label>
+  <label><input type="checkbox" value="Porwanie osoby – 4500 zł, 10 mies."> Porwanie osoby</label>
+  <label><input type="checkbox" value="Zamach na życie funkcjonariusza – 5000 zł, 12 mies."> Zamach na życie funkcjonariusza</label>
+  <label><input type="checkbox" value="Przemyt dużych ilości towaru – 4000 zł, 10 mies."> Przemyt dużych ilości towaru</label>
+  <label><input type="checkbox" value="Nielegalne posiadanie dużych ilości broni – 4500 zł, 10 mies."> Nielegalne posiadanie dużych ilości broni</label>
+  <label><input type="checkbox" value="Nielegalne użycie materiałów wybuchowych – 5000 zł, 12 mies."> Nielegalne użycie materiałów wybuchowych</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do bankomatu – 3500 zł, 8 mies."> Nielegalne włamanie do bankomatu</label>
+  <label><input type="checkbox" value="Nielegalne porwanie pojazdu uprzywilejowanego – 4000 zł, 10 mies."> Nielegalne porwanie pojazdu uprzywilejowanego</label>
+  <label><input type="checkbox" value="Nielegalne wprowadzanie niebezpiecznych substancji do budynku – 4500 zł, 10 mies."> Nielegalne wprowadzanie niebezpiecznych substancji do budynku</label>
+  <label><input type="checkbox" value="Atak na jednostkę policyjną – 5000 zł, 12 mies."> Atak na jednostkę policyjną</label>
+  <label><input type="checkbox" value="Zamach na życie obywatela – 5000 zł, 12 mies."> Zamach na życie obywatela</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do magazynu z bronią – 4000 zł, 10 mies."> Nielegalne włamanie do magazynu z bronią</label>
+  <label><input type="checkbox" value="Nielegalne użycie pojazdu do pościgu – 3500 zł, 8 mies."> Nielegalne użycie pojazdu do pościgu</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do sejfu – 4000 zł, 10 mies."> Nielegalne włamanie do sejfu</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do banku – 4500 zł, 10 mies."> Nielegalne włamanie do banku</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do centrum handlowego – 3500 zł, 8 mies."> Nielegalne włamanie do centrum handlowego</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do kiosku z bronią – 3000 zł, 8 mies."> Nielegalne włamanie do kiosku z bronią</label>
+  <label><input type="checkbox" value="Nielegalne użycie dronów bojowych – 4500 zł, 10 mies."> Nielegalne użycie dronów bojowych</label>
+  <label><input type="checkbox" value="Nielegalne użycie broni chemicznej – 5000 zł, 12 mies."> Nielegalne użycie broni chemicznej</label>
+  <label><input type="checkbox" value="Nielegalne przechwycenie transportu pieniędzy – 4000 zł, 10 mies."> Nielegalne przechwycenie transportu pieniędzy</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do transportu wartościowego – 4500 zł, 10 mies."> Nielegalne włamanie do transportu wartościowego</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do serwerowni – 3500 zł, 8 mies."> Nielegalne włamanie do serwerowni</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do centrali – 4000 zł, 10 mies."> Nielegalne włamanie do centrali</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do komisariatu – 4500 zł, 10 mies."> Nielegalne włamanie do komisariatu</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do magazynu broni – 5000 zł, 12 mies."> Nielegalne włamanie do magazynu broni</label>
+  <label><input type="checkbox" value="Nielegalne porwanie VIP – 5000 zł, 12 mies."> Nielegalne porwanie VIP</label>
+  <label><input type="checkbox" value="Nielegalne użycie pojazdu wojskowego – 4500 zł, 10 mies."> Nielegalne użycie pojazdu wojskowego</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do laboratorium – 4000 zł, 10 mies."> Nielegalne włamanie do laboratorium</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do systemu bezpieczeństwa – 4500 zł, 10 mies."> Nielegalne włamanie do systemu bezpieczeństwa</label>
+  <label><input type="checkbox" value="Nielegalne użycie pojazdu do sabotażu – 4000 zł, 10 mies."> Nielegalne użycie pojazdu do sabotażu</label>
+  <label><input type="checkbox" value="Nielegalne użycie materiałów wybuchowych w magazynie – 5000 zł, 12 mies."> Nielegalne użycie materiałów wybuchowych w magazynie</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do punktu bankowego – 4000 zł, 10 mies."> Nielegalne włamanie do punktu bankowego</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do punktu jubilerskiego – 4500 zł, 10 mies."> Nielegalne włamanie do punktu jubilerskiego</label>
+  <label><input type="checkbox" value="Nielegalne włamanie do magazynu z wartościami – 5000 zł, 12 mies."> Nielegalne włamanie do magazynu z wartościami</label>
+  <label><input type="checkbox" value="Nielegalne użycie pojazdu do uprowadzenia – 4500 zł, 10 mies."> Nielegalne użycie pojazdu do uprowadzenia</label>
+</div>
+
